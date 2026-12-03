@@ -5,44 +5,42 @@
 (formatting
  (enabled_for dune))
 
-(name lwd)
+(name lwd_eli)
 
 (source
- (github let-def/lwd))
+ (github faldor20/lwd))
 
 (license MIT)
 
-(authors "Frédéric Bour")
+(authors "Frédéric Bour" "Eli Dowling")
 
-(maintainers "fred@tarides.com")
+(maintainers "eli.jambu@gmail.com")
 
 (package
- (name lwd)
- (synopsis "Lightweight reactive documents")
- (documentation "https://let-def.github.io/lwd/doc")
- 
+ (name lwd_eli)
+ (synopsis "Lightweight reactive documents (jj_tui fork)")
+ (description
+  "Fork of let-def's Lwd used by jj_tui. Makes Lwd safe to use across threads with a pluggable mutex backend: lwd_eli is a virtual library, and lwd_picos_eli provides the Picos implementation.")
  (depends
-  dune
-  seq
-  logs
   (ocaml
    (>= "5.2"))
-  (qtest :with-test)
-  (qcheck :with-test)))
+  seq
+  logs))
 
 (package
- (name lwd_picos)
- (synopsis "Lightweight reactive documents with Picos backend")
- (allow_empty)
+ (name lwd_picos_eli)
+ (synopsis "Picos backend for lwd_eli")
+ (description
+  "Implementation of the lwd_eli virtual library using Picos synchronisation primitives.")
  (depends
-  lwd
+  (lwd_eli
+   (= :version))
   logs
-  (picos (>= "0.6.0"))
-  (picos_std (>= "0.6.0"))))
-(package
- (name lwd_stdlib)
- (synopsis "Lightweight reactive documents with Stdlib backend")
- (allow_empty)
- (depends
-  lwd
-  ))
+  (picos
+   (>= "0.6.0"))
+  (picos_std
+   (>= "0.6.0"))
+  (picos_mux
+   (and
+    :with-test
+    (>= "0.6.0")))))

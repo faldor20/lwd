@@ -1162,13 +1162,4 @@ module Make (Mutex : Mutex_backend.MUTEX) = struct
     let (>|=) x f = map x ~f
     let (<*>) = app
   end
-  
-  (*$R
-    let x = var 0 in
-    let y = map ~f:succ (get x) in
-    let o_y = Lwd.observe y in
-    assert_equal 1 (quick_sample o_y);
-    set x 10;
-    assert_equal 11 (quick_sample o_y);
-    *)
   end

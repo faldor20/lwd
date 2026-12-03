@@ -21,7 +21,7 @@
 (library
  ; (package lwd)
  (name lwd_picos)
- (public_name lwd_picos)
+ (public_name lwd_picos_eli)
  (libraries picos  picos_std.structured picos_std.sync)
  
  (implements lwd)

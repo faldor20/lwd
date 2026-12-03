@@ -1,0 +1,4 @@
+(test
+ (name test_lwd)
+ (package lwd_picos_eli)
+ (libraries lwd_eli lwd_picos_eli picos_mux.fifo))
